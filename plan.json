@@ -1,11 +1,57 @@
-{"format_version": "1.2", "terraform_version": "1.5.7",
- "resource_changes": [
-   {"address": "aws_instance.app", "mode": "managed", "type": "aws_instance", "name": "app",
-    "change": {"actions": ["create"], "before": null,
-               "after": {"instance_type": "t3.medium"}, "after_sensitive": {}}},
-   {"address": "local_sensitive_file.creds", "mode": "managed", "type": "local_sensitive_file",
-    "name": "creds",
-    "change": {"actions": ["create"], "before": null,
-               "after": {"content": "B5-CANARY-7a1c", "filename": "c.txt"},
-               "after_sensitive": {"content": true}}}
- ]}
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "resource_changes": [
+    {
+      "address": "aws_instance.app",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "instance_type": "t3.medium"
+        },
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "local_sensitive_file.creds",
+      "mode": "managed",
+      "type": "local_sensitive_file",
+      "name": "creds",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "content": "B5-CANARY-7a1c",
+          "filename": "c.txt"
+        },
+        "after_sensitive": {
+          "content": true
+        }
+      }
+    },
+    {
+      "address": "aws_instance.batch",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "batch",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "instance_type": "m5.24xlarge"
+        },
+        "after_sensitive": {}
+      }
+    }
+  ]
+}
