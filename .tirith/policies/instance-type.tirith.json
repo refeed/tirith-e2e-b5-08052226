@@ -1,0 +1,12 @@
+{
+  "meta": {"id": "approved-instance-types", "name": "Instance types come from the approved list",
+           "required_provider": "stackguardian/terraform_plan", "version": "v1"},
+  "evaluators": [
+    {"id": "ev", "description": "instance_type must be t3.medium",
+     "condition": {"type": "Equals", "value": "t3.medium", "error_tolerance": 0},
+     "provider_args": {"operation_type": "attribute",
+                       "terraform_resource_attribute": "instance_type",
+                       "terraform_resource_type": "aws_instance"}}
+  ],
+  "eval_expression": "ev"
+}

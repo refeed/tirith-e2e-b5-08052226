@@ -1,0 +1,32 @@
+name: platform
+on: pull_request
+permissions: { contents: read, pull-requests: write, checks: write }
+env:
+  SG_API_TOKEN: ${{ secrets.SG_API_TOKEN }}
+  SG_ORG: ${{ vars.SG_ORG }}
+jobs:
+  tirith:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: A post-apply state document
+        run: |
+          cat > state.json <<'JSON'
+          {"version": 4, "terraform_version": "1.5.7", "lineage": "abc",
+           "outputs": {"bucket": {"value": "acme-data", "type": "string"}},
+           "resources": [
+             {"mode": "managed", "type": "aws_s3_bucket", "name": "data",
+              "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+              "instances": [{"attributes": {"bucket": "acme-data", "arn": "arn:aws:s3:::acme-data"},
+                             "sensitive_attributes": []}]}
+           ]}
+          JSON
+      - id: tirith
+        uses: StackGuardian/sg-cli-gh-action@feat/tirith-policy-check
+        with:
+          sg-api-url: https://testapi.qa.stackguardian.io/api/v1
+          sg-dashboard-url: https://dash.qa.stackguardian.io
+          comment-tag: platform
+          state-path: state.json
+      - if: always()
+        run: echo "mode=${{ steps.tirith.outputs.mode }} verdict=${{ steps.tirith.outputs.verdict }} url=${{ steps.tirith.outputs.wfrun-url }}"
