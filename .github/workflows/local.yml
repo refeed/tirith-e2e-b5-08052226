@@ -8,5 +8,7 @@ jobs:
       - uses: actions/checkout@v4
       - id: tirith
         uses: StackGuardian/sg-cli-gh-action@feat/tirith-policy-check
+        with:
+          fail-on-error: true
       - if: always()
         run: echo "mode=${{ steps.tirith.outputs.mode }} verdict=${{ steps.tirith.outputs.verdict }}"
